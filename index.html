@@ -302,6 +302,18 @@ footer{padding:14px 0 24px;font-size:12px}
 
     <div class="note"><b>Wristbands:</b> Wristbands will be provided to all the registered members for each flat. Wearing the wristband is mandatory for entry &amp; participation to avoid any security handling issues (Identification between residents &amp; outsiders).</div>
     <div class="note warn"><b>Food stalls:</b> Food stalls from renowned outlets will be set up separately at the venue. These are not included in the event entry charges. Residents can directly purchase food from the respective stalls and make payments on the spot.</div>
+    <div class="card">
+      <h3>Terms &amp; Conditions</h3>
+      <ul style="padding-left:18px;font-size:12.5px">
+        <li>Organisers reserve the right to deny entry or remove guests for disruptive behaviour or intoxication.</li>
+        <li>No refunds once registration is completed.</li>
+        <li>Alcohol, tobacco and banned substances are strictly prohibited on the premises.</li>
+        <li>Guests are responsible for their personal belongings. Organisers/Facilities are not liable for any loss or damage.</li>
+        <li>Children must always be accompanied and supervised by parents/guardians.</li>
+      </ul>
+      <button type="button" class="ack" id="tc" aria-pressed="false">☐ I have read and agree to the Terms &amp; Conditions *</button>
+      <div class="err" id="e-tc" style="margin-top:8px">Please accept the Terms &amp; Conditions.</div>
+    </div>
     <p class="fine" style="margin-bottom:16px">** Event activities and timings are indicative and subject to the final programme.</p>
 
     <p class="fine" style="margin:0 0 8px"><span class="rq">*</span> All fields marked * are mandatory. Payment screenshot and payment confirmation are required for every registration.</p>
@@ -366,6 +378,8 @@ $('copy').onclick=async()=>{
   $('copy').textContent='Copied ✓'; setTimeout(()=>$('copy').textContent='Copy',1600);
 };
 $('ack').onclick=()=>{acked=!acked;$('ack').classList.toggle('on',acked);$('ack').textContent=(acked?'☑':'☐')+' I confirm that the payment has been completed *'; if(acked)$('e-ack').style.display='none'};
+let agreed=false;
+$('tc').onclick=()=>{agreed=!agreed;$('tc').classList.toggle('on',agreed);$('tc').setAttribute('aria-pressed',agreed);$('tc').textContent=(agreed?'☑':'☐')+' I have read and agree to the Terms & Conditions *'; if(agreed)$('e-tc').style.display='none'};
 $('shot').onchange=e=>{
   const f=e.target.files[0]; if(!f)return;
   $('shotName').textContent=f.name; $('e-shot').style.display='none';
@@ -388,6 +402,7 @@ $('form').addEventListener('submit', async ev=>{
     if(!$('shot').files[0]){$('e-shot').style.display='block';ok=false}
     if(!acked){$('e-ack').style.display='block';ok=false}
   }
+  if(!agreed){$('e-tc').style.display='block';ok=false}
   if(!ok){ const first=document.querySelector('.bad, .err[style*="block"]'); first&&first.scrollIntoView({behavior:'smooth',block:'center'}); return; }
 
   const fd=new FormData();
