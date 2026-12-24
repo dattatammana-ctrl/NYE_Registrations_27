@@ -352,7 +352,7 @@ function render(){
   if(st.adults) parts.push(`${st.adults} adult${st.adults>1?'s':''}`);
   if(st.kids) parts.push(`${st.kids} kid${st.kids>1?'s':''}`);
   if(st.tots) parts.push(`${st.tots} bab${st.tots>1?'ies':'y'}`);
-  $('brk').textContent = parts.length ? parts.join(' · ') + ' · one fee for the flat' : 'Covers the whole family of this flat';
+  $('brk').textContent = parts.length ? parts.join(' · ') : 'Covers the whole family of this flat';
   $('amt').textContent = $('amt2').textContent = '₹' + t.toLocaleString('en-IN');
   const link = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE)}&am=${t}&cu=INR&tn=${encodeURIComponent('OnCloud33 NYE 2027')}`;
   $('upiBtn').href = t>0 ? link : '#';
