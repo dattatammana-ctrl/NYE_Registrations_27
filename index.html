@@ -314,6 +314,12 @@ footer{padding:14px 0 24px;font-size:12px}
       <button type="button" class="ack" id="tc" aria-pressed="false">☐ I have read and agree to the Terms &amp; Conditions *</button>
       <div class="err" id="e-tc" style="margin-top:8px">Please accept the Terms &amp; Conditions.</div>
     </div>
+    <div class="card">
+      <h3>Owner's Responsibility</h3>
+      <p style="font-size:12.5px">Flat owners are solely responsible for all persons registered under their flat, including their conduct and safety.</p>
+      <button type="button" class="ack" id="own" aria-pressed="false">☐ I accept this responsibility *</button>
+      <div class="err" id="e-own" style="margin-top:8px">Please accept the owner's responsibility.</div>
+    </div>
     <p class="fine" style="margin-bottom:16px">** Event activities and timings are indicative and subject to the final programme.</p>
 
     <p class="fine" style="margin:0 0 8px"><span class="rq">*</span> All fields marked * are mandatory. Payment screenshot and payment confirmation are required for every registration.</p>
@@ -380,6 +386,8 @@ $('copy').onclick=async()=>{
 $('ack').onclick=()=>{acked=!acked;$('ack').classList.toggle('on',acked);$('ack').textContent=(acked?'☑':'☐')+' I confirm that the payment has been completed *'; if(acked)$('e-ack').style.display='none'};
 let agreed=false;
 $('tc').onclick=()=>{agreed=!agreed;$('tc').classList.toggle('on',agreed);$('tc').setAttribute('aria-pressed',agreed);$('tc').textContent=(agreed?'☑':'☐')+' I have read and agree to the Terms & Conditions *'; if(agreed)$('e-tc').style.display='none'};
+let owned=false;
+$('own').onclick=()=>{owned=!owned;$('own').classList.toggle('on',owned);$('own').setAttribute('aria-pressed',owned);$('own').textContent=(owned?'☑':'☐')+' I accept this responsibility *'; if(owned)$('e-own').style.display='none'};
 $('shot').onchange=e=>{
   const f=e.target.files[0]; if(!f)return;
   $('shotName').textContent=f.name; $('e-shot').style.display='none';
@@ -403,6 +411,7 @@ $('form').addEventListener('submit', async ev=>{
     if(!acked){$('e-ack').style.display='block';ok=false}
   }
   if(!agreed){$('e-tc').style.display='block';ok=false}
+  if(!owned){$('e-own').style.display='block';ok=false}
   if(!ok){ const first=document.querySelector('.bad, .err[style*="block"]'); first&&first.scrollIntoView({behavior:'smooth',block:'center'}); return; }
 
   const fd=new FormData();
